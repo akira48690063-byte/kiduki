@@ -2391,7 +2391,7 @@ const p2 = n => String(n).padStart(2, '0');
 $('#dl').onclick = async () => {
   const s = t.value.trim(); if (!s) { $('#info').textContent = '文が入っていません'; return; }
   const d = new Date();
-  const filename = `気づき_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.txt`;
+  const filename = `kizuki_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.txt`;
   try {
     const blob = new Blob(['\uFEFF' + s.replace(/\n/g, '\r\n')], { type: 'text/plain' });
     if (downloads) await downloads.save({ filename, data: blob }); else saveLocal(filename, blob);
