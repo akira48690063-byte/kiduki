@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気づき入力アシスト</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Yu Gothic UI","Meiryo","Hiragino Sans",sans-serif;background:#f5f7fa;color:#222;line-height:1.6}
+header{background:#1f5fa8;color:#fff;padding:28px 20px}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #d5dbe3;border-radius:12px;padding:18px}
+.card h2{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 14px;color:#555;font-size:14px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:bold;border-radius:10px;padding:13px;margin-top:8px}
+.pri{background:#1f5fa8;color:#fff}
+.sub{background:#eef3fa;color:#1f5fa8;border:1px solid #c7d6ea}
+ol{padding-left:1.3em;margin:6px 0}
+h3{font-size:16px;margin:26px 0 6px}
+.note{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<header>
+  <h1>気づき入力アシスト</h1>
+  <p>スマホで打ったメモを、校務PCの「気づき」欄に整えて入力するためのアプリです。</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card">
+      <h2>📱 スマホ用（メモ・QR送信）</h2>
+      <p>メモを打って、QRコードで校務PCに送ります。USB用の.txtファイルにも保存できます。</p>
+      <a class="btn pri" href="send.html">スマホ用を開く</a>
+    </div>
+    <div class="card">
+      <h2>💻 校務PC用</h2>
+      <p>QRやUSBの文を読み取って生徒ごとに整え、1件ずつコピーして入力します。ネットにつながっていないPCでも動きます。</p>
+      <a class="btn pri" href="app.html" download="kizuki_app.html">ダウンロード（USBに保存）</a>
+      <a class="btn sub" href="app.html">ここで開いてみる</a>
+    </div>
+  </div>
+
+  <h3>使い方</h3>
+  <ol>
+    <li>校務PC用をダウンロードし、USBメモリに入れて、校務PCのEdgeかChromeで開きます。</li>
+    <li>「名簿」タブに「番号,氏名,呼び名」を登録します。</li>
+    <li>スマホ用でメモを打ち、「QRにする」を押します。</li>
+    <li>校務PC用で「カメラで読み取る」を押し、スマホの画面をカメラに向けます。</li>
+    <li>「コピーして気づき入力を開く」を押して、気づき欄に Ctrl+V で貼り付けます。</li>
+  </ol>
+  <p class="note">打ったメモや名簿は、それぞれの端末のブラウザの中にだけ保存されます。このサイトにもほかのどこにも送られません。名前の代わりに出席番号でメモすると、スマホに個人の情報が残りにくくなります。</p>
+</main>
+</body>
+</html>
