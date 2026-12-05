@@ -2372,7 +2372,7 @@ function info() { $('#info').textContent = t.value.trim() ? `${t.value.length}�
 t.addEventListener('input', () => { try { localStorage.setItem(KEY, t.value); } catch (e) {} info(); });
 info();
 
-const MAX = 280; // 1枚に入れるバイト数（読み取りやすさ優先）
+const MAX = 600; // 1枚に入れるバイト数（読み取りやすさ優先）
 function chunks(s) {
   const out = []; let cur = '', n = 0;
   for (const ch of s) {
@@ -2386,7 +2386,7 @@ function chunks(s) {
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
 let codes = [], idx = 0, timer = null, paused = false;
 function draw() {
-  const q = qrcode(0, 'M'); q.addData(codes[idx], 'Byte'); q.make();
+  const q = qrcode(0, 'L'); q.addData(codes[idx], 'Byte'); q.make();
   $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
   $('#part').textContent = codes.length > 1 ? `${idx + 1} / ${codes.length}` : '1枚だけです';
 }

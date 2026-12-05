@@ -13287,15 +13287,15 @@ function chunkBytes(str, max) {
 }
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
 function outDraw() {
-  const q = qrcode(0, 'M'); q.addData(out.codes[out.idx], 'Byte'); q.make();
+  const q = qrcode(0, 'L'); q.addData(out.codes[out.idx], 'Byte'); q.make();
   $('#outQR').innerHTML = q.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
   $('#outPart').textContent = out.codes.length > 1 ? `${out.idx + 1} / ${out.codes.length}` : '1枚だけです';
 }
 function outStop() { clearInterval(out.timer); out.timer = null; $('#outView').hidden = true; }
-$('#outSrc').addEventListener('input', () => { const v = $('#outSrc').value.trim(); $('#outInfo').textContent = v ? `${v.length}字（QR ${chunkBytes(v, 280).length}枚）` : ''; });
+$('#outSrc').addEventListener('input', () => { const v = $('#outSrc').value.trim(); $('#outInfo').textContent = v ? `${v.length}字（QR ${chunkBytes(v, 600).length}枚）` : ''; });
 $('#btnOutQR').onclick = () => {
   const v = $('#outSrc').value.trim(); if (!v) { toast('文が入っていません'); return; }
-  const parts = chunkBytes(v, 280), id = Math.random().toString(36).slice(2, 6);
+  const parts = chunkBytes(v, 600), id = Math.random().toString(36).slice(2, 6);
   out.codes = parts.map((p, i) => `KZ1|${id}|${i + 1}|${parts.length}|${p}`); out.idx = 0; out.paused = false;
   $('#btnOutPause').textContent = '一時停止'; $('#outView').hidden = false; outDraw();
   clearInterval(out.timer); out.timer = setInterval(() => { if (!out.paused && out.codes.length > 1) { out.idx = (out.idx + 1) % out.codes.length; outDraw(); } }, 1400);
