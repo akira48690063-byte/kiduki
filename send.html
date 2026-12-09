@@ -71,12 +71,11 @@ const $ = s => document.querySelector(s);
 const KEY = 'kizuki_send_text';
 const t = $('#t');
 try { t.value = localStorage.getItem(KEY) || ''; } catch (e) {}
+const MAX = 600; // 1枚に入れるバイト数（読み取りやすさ優先）
 const enc = new TextEncoder();
 function info() { $('#info').textContent = t.value.trim() ? `${t.value.length}字（QR ${chunks(t.value).length}枚）` : ''; }
 t.addEventListener('input', () => { try { localStorage.setItem(KEY, t.value); } catch (e) {} info(); });
-info();
 
-const MAX = 600; // 1枚に入れるバイト数（読み取りやすさ優先）
 function chunks(s) {
   const out = []; let cur = '', n = 0;
   for (const ch of s) {
@@ -179,6 +178,7 @@ $('#recvAdd').onclick = () => {
 $('#clear').onclick = () => { $('#confirmRow').hidden = false; };
 $('#no').onclick = () => { $('#confirmRow').hidden = true; };
 $('#yes').onclick = () => { t.value = ''; t.dispatchEvent(new Event('input')); $('#confirmRow').hidden = true; };
+try { info(); } catch (e) {}
 </script>
 </body>
 </html>
